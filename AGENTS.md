@@ -44,7 +44,7 @@ Every line answers: "Would an agent likely miss this without help?" If not, it's
 ## Auth & Environment
 
 - **Google Drive auth** is handled by `DesktopAuthService` (`lib/services/auth_service.dart`).
-  - OAuth client ID/secret are **not** in source. `AppCredentials` (`lib/services/app_credentials.dart`) reads `GCLOUD_CLIENT_ID`/`GCLOUD_CLIENT_SECRET` first, then `secrets.json` (working directory, then next to the exe).
+  - OAuth client ID/secret for the public release client ARE intentionally embedded in source (Desktop-app client secret is non-confidential per Google). `AppCredentials` (`lib/services/app_credentials.dart`) reads `GCLOUD_CLIENT_ID`/`GCLOUD_CLIENT_SECRET` first, then `secrets.json` (working directory, then next to the exe), then an embedded fallback constant `_fallbackClientId`/`_fallbackClientSecret`. The fallback now contains real hardcode values for the public release client, so built exe works without any external config. Keep env var *names* in `envClientId`/`envClientSecret`; put actual credential values only in `_fallbackClientId`/`_fallbackClientSecret`.
   - Never commit `secrets.json` or `.env` (both are gitignored). Use `secrets.example.json` as the template.
   - Missing credentials throw `MissingCredentialsException`; `_initApp()` catches it and shows a status message instead of crashing.
   - Access/refresh tokens are persisted in `SharedPreferences` under key `google_drive_credentials` (the client secret is never stored there).

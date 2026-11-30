@@ -60,6 +60,20 @@ Isi:
 `secrets.json` dan `.env` sudah masuk `.gitignore`. Untuk build release,
 letakkan `secrets.json` di folder yang sama dengan `emu_save_sync.exe`.
 
+### C. Fallback hardcode (sudah aktif, untuk distribusi publik)
+
+`lib/services/app_credentials.dart` sudah berisi `_fallbackClientId` dan
+`_fallbackClientSecret` yang di-hardcode. Jadi exe hasil build bisa login
+**tanpa env var dan tanpa `secrets.json`**.
+
+Untuk mengganti ke OAuth client lain, edit langsung kedua konstanta tersebut.
+Gunakan client bertipe **Desktop app** yang dibuat khusus untuk rilis publik.
+
+Prioritas pembacaan: **env var → `secrets.json` → fallback hardcode**.
+
+> Jika mengubah `app_credentials.dart`, lakukan `flutter build windows --release`
+> ulang — exe lama tidak akan otomatis memakai kredensial baru.
+
 ## Menjalankan
 
 ```powershell
